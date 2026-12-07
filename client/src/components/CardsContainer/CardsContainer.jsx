@@ -9,7 +9,7 @@ const CardsContainer = () => {
   const dogs = useSelector(state => state.dogs) //mira al estado global
 
   const [ page, setPage ] = useState(1)
-   const [ perPage, setPerPage ] = useState(8)
+  const perPage = 8;
 
    const maximo = dogs?Math.ceil(dogs.length / perPage) : 1;
    if (!dogs){
@@ -19,11 +19,6 @@ const CardsContainer = () => {
     </div>
     )
    }
-  //  const handlePerPageChange = (event) => {
-  //   const newPerPage = parseInt(event.target.value);
-  //   setPerPage(newPerPage);
-  // };
-
    return (
     <div className={style.container}>
         {

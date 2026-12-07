@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 import { getDogs } from "../../redux/actions";
 import Order from "../../components/Order/Order";
 
-import style from "./Home.module.css";
+
 
 const Home = () => {
   const dispatch = useDispatch();
