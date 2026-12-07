@@ -2,18 +2,26 @@ require('dotenv').config();
 const { Sequelize } = require('sequelize');
 const fs = require('fs');
 const path = require('path');
+const pg = require('pg');
 const {
-  DB_USER, DB_PASSWORD, DB_HOST, DB_NAME, DB_PORT
+  DATABASE_URL, POSTGRES_URL, DB_USER, DB_PASSWORD, DB_HOST, DB_NAME, DB_PORT
 } = process.env;
 
-const dogModel = require('./models/Dog');
-const temperamentModel = require('./models/Temperament')
+// En producción (Vercel + Neon u otro Postgres en la nube) se usa DATABASE_URL.
+// En local se siguen usando las variables DB_* del .env.
+const remoteUrl = DATABASE_URL || POSTGRES_URL;
+const connectionString = remoteUrl
+  || `postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}`;
 
-//`postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}`
-
-const sequelize = new Sequelize(`postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}`, {
+const sequelize = new Sequelize(connectionString, {
   logging: false, // set to console.log to see the raw SQL queries
   native: false, // lets Sequelize know we can use pg-native for ~30% more speed
+  // Vercel empaqueta las dependencias por análisis estático; pasar pg explícitamente evita "Please install pg package manually"
+  dialectModule: pg,
+  dialectOptions: remoteUrl
+    ? { ssl: { require: true, rejectUnauthorized: false } }
+    : {},
+  pool: { max: 3, min: 0, idle: 10000 },
 });
 const basename = path.basename(__filename);
 
