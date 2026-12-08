@@ -10,10 +10,12 @@ import {
   GET_FILTER_TEMP,
   FILTER_BY_ORIGIN,
 } from "./types";
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
 //
 export const getDogs =  () => {
   return async function (dispatch) {
-    const apiData = await axios.get("http://localhost:3001/dogs");
+    const apiData = await axios.get(`${API_BASE_URL}/dogs`);
     console.log(apiData);
     const dogs = apiData.data;
     dispatch({
@@ -25,7 +27,7 @@ export const getDogs =  () => {
 
 export const getAllTemperaments = () => {
   return async function (dispatch) {
-    const apiData = await axios.get("http://localhost:3001/temperaments");
+    const apiData = await axios.get(`${API_BASE_URL}/temperaments`);
     const listAllTemperaments = apiData.data.map((temp) => temp.name);
     dispatch({
       type: GET_ALL_TEMPS,
@@ -36,7 +38,7 @@ export const getAllTemperaments = () => {
 
 export const getDogDetail = (id) => {
   return async function (dispatch) {
-    const apiData = await axios.get(`http://localhost:3001/dogs/${id}`);
+    const apiData = await axios.get(`${API_BASE_URL}/dogs/${id}`);
 
     dispatch({
       type: GET_DOG_DETAIL,
@@ -60,7 +62,7 @@ export const orderByWeight = (filterWeight) => {
 
 export const getDogsByName = (name) => {
   return async function (dispatch) {
-    let apiData = await axios(`http://localhost:3001/dogs?name=${name}`);
+    let apiData = await axios(`${API_BASE_URL}/dogs?name=${name}`);
     return dispatch({
       type: GET_DOGS_BY_NAME,
       payload: apiData.data,
