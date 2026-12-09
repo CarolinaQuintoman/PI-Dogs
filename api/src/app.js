@@ -23,12 +23,21 @@ server.use((req, res, next) => {
   ].filter(Boolean);
 
   const requestOrigin = req.headers.origin;
-  if (!requestOrigin || allowedOrigins.includes(requestOrigin)) {
-    res.header('Access-Control-Allow-Origin', requestOrigin || allowedOrigins[0]);
+  const isAllowedOrigin = !requestOrigin
+    || allowedOrigins.includes(requestOrigin)
+    || requestOrigin.endsWith('.vercel.app');
+
+  if (isAllowedOrigin) {
+    res.header('Access-Control-Allow-Origin', requestOrigin || allowedOrigins[0] || '*');
   }
   res.header('Access-Control-Allow-Credentials', 'true');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
   res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+
   next();
 });
 
