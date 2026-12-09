@@ -249,3 +249,88 @@ Ten en cuenta que en esta instancia no es obligatorio el desarrollo de testing p
 <br />
 
 <img src="./dogs.jpg" alt="" width="1000px" />
+
+<br />
+
+---
+
+## Deploy Guide (Supabase + Render + Vercel)
+
+Esta seccion resume la configuracion para deployar el proyecto en produccion con:
+
+- Base de datos: Supabase (PostgreSQL)
+- Backend: Render (Node + Express)
+- Frontend: Vercel (React)
+
+### 1) Supabase (PostgreSQL)
+
+1. Crear un proyecto en Supabase.
+2. Ir a Connect y copiar la cadena de conexion del **Transaction Pooler** (normalmente puerto 6543).
+3. La URL debe quedar con este formato:
+
+```bash
+postgresql://USER:PASSWORD@HOST.pooler.supabase.com:6543/postgres?sslmode=require
+```
+
+Nota: No dejes placeholders tipo `[YOUR-DATABASE-PASSWORD]`. Reemplaza con tu password real.
+
+### 2) Backend en Render
+
+Crear un Web Service para la carpeta `api`:
+
+- Root Directory: `api`
+- Build Command: `npm install`
+- Start Command: `node index.js`
+
+Variables de entorno recomendadas en Render:
+
+```bash
+DATABASE_URL=postgresql://...
+DB_SSL=true
+API_KEY=tu_api_key_de_thedogapi
+URL=https://api.thedogapi.com/v1/breeds
+FRONTEND_URL=https://tu-frontend.vercel.app
+NODE_OPTIONS=--dns-result-order=ipv4first
+```
+
+Importante:
+
+- Si usas `DATABASE_URL`, evita mezclarla con variables `DB_HOST`, `DB_PORT`, etc. en Render.
+- El backend crea tablas automaticamente con Sequelize al iniciar (`conn.sync({ force: false })`).
+
+### 3) Frontend en Vercel
+
+Variable de entorno obligatoria:
+
+```bash
+REACT_APP_API_URL=https://tu-backend.onrender.com
+```
+
+En Vercel esta variable debe configurarse como **Config** (no Secret), porque cualquier `REACT_APP_*` se expone al navegador por diseno de CRA.
+
+Luego hacer Redeploy (idealmente con Clear Build Cache).
+
+### 4) Verificacion rapida
+
+1. Abrir la app desplegada en Vercel.
+2. En DevTools > Network, revisar requests:
+    - `/dogs`
+    - `/temperaments`
+3. Confirmar que salen a `https://tu-backend.onrender.com/...` y no a `http://localhost:3001`.
+
+### 5) Problemas comunes
+
+- `ERR_CONNECTION_REFUSED localhost:3001`:
+   - Falta o esta mal `REACT_APP_API_URL` en Vercel.
+
+- CORS blocked:
+   - Revisar `FRONTEND_URL` en Render.
+   - Confirmar que el backend esta desplegado con los ultimos cambios.
+
+- `ENETUNREACH ... :5432` en Render:
+   - Estabas usando host/puerto directos.
+   - Usar Transaction Pooler de Supabase (6543) y `sslmode=require`.
+
+- Imagenes faltantes:
+   - Algunas razas de la API externa no incluyen imagen. Se recomienda fallback en frontend.
+

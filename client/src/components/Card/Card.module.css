@@ -7,7 +7,7 @@
     flex-wrap: nowrap;
     align-items: center;
     position: relative;
-    width: 300px;
+    width: min(300px, 100%);
     height: 230px;
     border: 1px solid #619dec04;
     border-radius: 5px;
@@ -69,4 +69,25 @@ p{
     text-align: center;
     text-decoration: none;
   }
+
+@media (max-width: 768px) {
+    .card {
+        height: auto;
+        min-height: 230px;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .imgCard {
+        height: 190px;
+    }
+
+    .titleDetail {
+        font-size: 1.2rem;
+        height: auto;
+        padding-bottom: 6px;
+    }
+}
   

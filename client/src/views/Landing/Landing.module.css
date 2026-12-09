@@ -22,7 +22,8 @@
     width: 100%; /* Asegura que la imagen ocupe todo el contenedor */
     height: 100vh; 
     position: relative;
-    right: 12%;   
+    right: 0;
+    object-fit: cover;
 }
 
   
@@ -38,9 +39,9 @@
     align-items: center;
     position: absolute;
     justify-content: center;
-    top: 25%;
-    left: 55%;
-    right: 10%;
+    top: 18%;
+    left: 52%;
+    right: 8%;
    
     
 }
@@ -48,9 +49,9 @@
 
 .getStart{
     position: absolute;
-    top: 105%;
-    left: 96%;
-    transform: translate(-290%, -480%);
+    top: 72%;
+    left: 62%;
+    transform: translate(-50%, -50%);
     background-image: linear-gradient(to left, #a8f2f5, #12aab0);
     color: #fff;
     border: none;
@@ -81,5 +82,26 @@
     top: 140%;
     right: 10%;
     
+}
+
+@media (max-width: 768px) {
+    .caption {
+        font-size: 30px;
+        left: 50%;
+        right: auto;
+        width: min(90%, 420px);
+        text-align: center;
+        top: 16%;
+        transform: translateX(-50%);
+    }
+
+    .getStart {
+        width: 180px;
+        height: 44px;
+        font-size: 22px;
+        top: 78%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
 }
 
