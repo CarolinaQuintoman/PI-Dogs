@@ -4,6 +4,8 @@ const bodyParser = require('body-parser');
 const morgan = require('morgan');
 const routes = require('./routes/index.js');
 
+const { FRONTEND_URL } = process.env;
+
 require('./db.js');
 
 const server = express();
@@ -15,7 +17,15 @@ server.use(bodyParser.json({ limit: '50mb' }));
 server.use(cookieParser());
 server.use(morgan('dev'));
 server.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', 'http://localhost:3000'); // update to match the domain you will make the request from 'http://localhost:3000'
+  const allowedOrigins = [
+    'http://localhost:3000',
+    FRONTEND_URL,
+  ].filter(Boolean);
+
+  const requestOrigin = req.headers.origin;
+  if (!requestOrigin || allowedOrigins.includes(requestOrigin)) {
+    res.header('Access-Control-Allow-Origin', requestOrigin || allowedOrigins[0]);
+  }
   res.header('Access-Control-Allow-Credentials', 'true');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
   res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
