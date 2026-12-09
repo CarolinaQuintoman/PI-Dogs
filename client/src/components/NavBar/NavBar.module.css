@@ -1,14 +1,15 @@
 .mainContainer{
     display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
+  flex-direction: row;
+  justify-content: space-between;
     align-items: center;
-    gap: 42rem;
-    width: auto;
+  gap: 1rem;
+  width: 100%;
     height: auto;
     background-color: rgba(0, 255, 255, 0.459);
     border-radius: 5px;
-    padding: 8px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
 }
 .navLink{
     
@@ -25,7 +26,7 @@
 .buttonNav {
     background-color: transparent;
     border: none;
-    padding: 10px 20px;
+  padding: 6px 10px;
     margin: 0 5px;
     cursor: pointer;
     
@@ -35,8 +36,26 @@
 .dogIcon {
     width: 30px; /* Ajusta el tamaño del icono según tus preferencias */
     height: 30px;
-    margin: 0 20px 0 15px;
+    margin: 0 10px 0 5px;
     /* margin-left: 15px; Espaciado entre el icono y los botones */
   }
+
+@media (max-width: 768px) {
+  .mainContainer {
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 10px;
+  }
+
+  .navLink {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .buttonNav {
+    padding: 0;
+    margin: 0 3px;
+  }
+}
   
   

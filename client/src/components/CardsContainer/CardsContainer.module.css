@@ -5,10 +5,18 @@
     justify-content: center;
     flex-direction: row;
     flex-wrap: wrap;
-    margin-top: 20px;
-    gap: 3em; 
+        margin-top: 20px;
+        gap: 1.5rem; 
     background-color: rgba(244, 246, 246, 0);
+        padding: 0 12px 80px;
     
+}
+
+@media (max-width: 768px) {
+    .container {
+        gap: 1rem;
+        padding: 0 8px 90px;
+    }
 }
 
 /* .loader{

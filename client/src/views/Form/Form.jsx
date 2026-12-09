@@ -6,6 +6,8 @@ import { getAllTemperaments } from "../../redux/actions";
 import style from "./Form.module.css";
 import TempForm from "./TempForm";
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || process.env.REACT_APP || "http://localhost:3001";
+
 const Form = () => {
   const dispatch = useDispatch();
   // const temperaments = useSelector((state) => state.temperaments);
@@ -49,7 +51,7 @@ const Form = () => {
     event.preventDefault();
 
     axios
-      .post("http://localhost:3001/dogs", form)
+      .post(`${API_BASE_URL}/dogs`, form)
       .then((response) => {
         console.log(response.data);
         alert("Dog successfully added");
