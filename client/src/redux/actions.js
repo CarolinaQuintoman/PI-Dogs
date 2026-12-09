@@ -11,7 +11,7 @@ import {
   FILTER_BY_ORIGIN,
 } from "./types";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+const API_BASE_URL = process.env.REACT_APP_API_URL || process.env.REACT_APP || "http://localhost:3001";
 //
 export const getDogs =  () => {
   return async function (dispatch) {
