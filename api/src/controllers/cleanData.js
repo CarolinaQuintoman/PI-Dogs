@@ -3,9 +3,11 @@ const cleanData = (array) =>
         const [weightMin, weightMax] = dog.weight.metric.split(" - ");
         const [heightMin, heightMax] = dog.height.metric.split(" - ");
         const promedio = (weightMax + weightMin)/2
+        const apiImage = dog?.image?.url
+            || (dog.reference_image_id ? `https://cdn2.thedogapi.com/images/${dog.reference_image_id}.jpg` : null);
         return{
             id: dog.id,
-            image: `https://cdn2.thedogapi.com/images/${dog.reference_image_id}.jpg`,
+            image: apiImage,
             name: dog.name,
             weight: `Min: ${weightMin}kg Max: ${weightMax}Kg`,
             height: `Min: ${heightMin}cm Max: ${heightMax}cm`,
